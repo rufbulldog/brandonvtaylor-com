@@ -26,11 +26,11 @@ npm run resume:pdf  # build, then print /resume-pdf → public/Brandon-Taylor-Re
 
 ## Deploy
 
-There is no separate deploy step — **pushing to `main` is the deploy**: Amplify rebuilds and serves the new `dist/`. Use the global `/ship` skill (shared [`rufbulldog/dev-utils`](https://github.com/rufbulldog/dev-utils) `claude-global/skills/ship`), driven by this repo's profile [`.claude/ship.md`](.claude/ship.md): build check (`npm run build` must pass, or Amplify fails the same way) → spec reconcile → commit → push.
+There is no separate deploy step — **pushing to `main` is the deploy**: Amplify rebuilds and serves the new `dist/`. Use the global `/ship-it` skill (shared [`rufbulldog/dev-utils`](https://github.com/rufbulldog/dev-utils) `claude-global/skills/ship-it`), driven by this repo's profile [`.claude/ship.md`](.claude/ship.md): build check (`npm run build` must pass, or Amplify fails the same way) → spec reconcile → commit → push.
 
 ## Shared tooling (from rufbulldog/dev-utils)
 
-- **Specs** — `docs/spec/` (config in `spec.config.json`). The spec engine lives in the `dev-utils` monorepo at `packages/spec` (package `@rufbulldog/spec`); it's on PATH as the `spec` binary via a global `npm link` (symlink → `dev-utils/packages/spec/dist/cli.js`, so the package must be built). It parses `.astro` frontmatter, so pages + components are covered. Subcommands: `spec extract` (regenerate specs), `spec audit` (check L4 docs like this file for drift), `spec context` (bundle relevant specs for a topic). Run `spec extract` after changes (`/ship` does this); `/spec-context <topic>` for planning, `/spec-audit` to check drift.
+- **Specs** — `docs/spec/` (config in `spec.config.json`). The spec engine lives in the `dev-utils` monorepo at `packages/spec` (package `@rufbulldog/spec`); it's on PATH as the `spec` binary via a global `npm link` (symlink → `dev-utils/packages/spec/dist/cli.js`, so the package must be built). It parses `.astro` frontmatter, so pages + components are covered. Subcommands: `spec extract` (regenerate specs), `spec audit` (check L4 docs like this file for drift), `spec context` (bundle relevant specs for a topic). Run `spec extract` after changes (`/ship-it` does this); `/spec-context <topic>` for planning, `/spec-audit` to check drift.
   - Not on PATH? `cd ../dev-utils/packages/spec && npm run build && npm link`.
 
 ## Conventions
