@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { test, expect } from "@playwright/test";
 
 test.describe("All-on-one-page nav links (/all)", () => {
@@ -160,4 +163,60 @@ test.describe("Engineering terminal", () => {
     await page.locator("#term-input").press("Enter");
     await expect(page.locator("#term-out")).toContainText("command not found");
   });
+});
+
+test.describe("Product detail pages (/apps/*)", () => {
+  const apps = [
+    ["Chef Buddy", "/apps/chef-buddy"],
+    ["Ferry Tracker", "/apps/ferry-tracker"],
+    ["Family Retreat Booking", "/apps/family-retreat-booking"],
+    ["Cabin Weekend", "/apps/cabin-weekend"],
+  ];
+
+  test("the product view and /all link to every detail page", async ({ page }) => {
+    for (const from of ["/product", "/all"]) {
+      await page.goto(from);
+      for (const [, href] of apps) {
+        await expect(page.locator(`a[href="${href}"]:visible`).first()).toBeAttached();
+      }
+    }
+  });
+
+  for (const [name, href] of apps) {
+    test(`${name} shows its pitch, features and working screenshots`, async ({ page }) => {
+      await page.goto(href);
+      await expect(page.locator("main h1")).toHaveText(name);
+      await expect(page.locator(".feature-grid article").first()).toBeVisible();
+      const shots = page.locator("img.phone");
+      for (let i = 0; i < (await shots.count()); i++) {
+        const shot = shots.nth(i);
+        await shot.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => shot.evaluate((img: HTMLImageElement) => img.naturalWidth))
+          .toBeGreaterThan(0);
+      }
+      await expect(page.locator(".others li")).toHaveCount(apps.length - 1);
+    });
+
+    test(`${name} fits a phone screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(href);
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(extra).toBeLessThanOrEqual(0);
+    });
+  }
+});
+
+test("no private name reaches the built site", () => {
+  // Encoded because this repo is public.
+  const name = new RegExp(Buffer.from("a2FtaWxjaGU=", "base64").toString(), "i");
+  const dist = fileURLToPath(new URL("../dist/", import.meta.url));
+  const files = readdirSync(dist, { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
+  expect(files.length).toBeGreaterThan(0);
+  const hits = files
+    .map((f) => join(f.parentPath, f.name))
+    .filter((f) => name.test(f) || name.test(readFileSync(f, "latin1")));
+  expect(hits).toEqual([]);
 });

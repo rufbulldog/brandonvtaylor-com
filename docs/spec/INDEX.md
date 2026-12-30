@@ -1,7 +1,7 @@
 ---
 type: index
 spec_version: 1
-generated_at: 2026-11-22T21:55:57.287Z
+generated_at: 2026-12-30T06:48:00.535Z
 ---
 
 # Spec catalog
@@ -30,10 +30,11 @@ One per source folder. Lists files + public surface + internal-only files.
 - [`src/data/`](src/data/_module.md)
 - [`src/layouts/`](src/layouts/_module.md)
 - [`src/pages/`](src/pages/_module.md)
+- [`src/pages/apps/`](src/pages/apps/_module.md)
 
 ## L1 — Files
 
-17 file-level specs covering every `.ts`, `.tsx`, `.mjs`, `.js`, and `template.yaml` under the repo. Navigate via the L2 module specs above, or browse `docs/spec/` directly.
+19 file-level specs covering every `.ts`, `.tsx`, `.mjs`, `.js`, and `template.yaml` under the repo. Navigate via the L2 module specs above, or browse `docs/spec/` directly.
 
 ## See also
 

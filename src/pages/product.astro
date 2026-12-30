@@ -89,25 +89,37 @@ const quote = testimonials.find((t) => t.name === "Jessica Glago")!;
           <h2>Weekend products, <em>shipped</em></h2>
           <p>
             I build real apps with AI to stay close to the craft, for real
-            people with real deadlines: a ferry, a birthday, a family cabin.
+            people with real deadlines: a ferry, a Sunday dinner, a family cabin.
           </p>
         </div>
         <div class="phones">
           {
             projects.map((p) => {
               const shot = p.screens?.[0];
+              const page = p.slug && `/apps/${p.slug}`;
+              const img = shot && (
+                <img
+                  src={shot.src}
+                  alt={`${p.name}: ${shot.caption ?? "screenshot"}`}
+                  loading="lazy"
+                />
+              );
               return (
                 <figure>
-                  {shot && (
-                    <img
-                      src={shot.src}
-                      alt={`${p.name}: ${shot.caption ?? "screenshot"}`}
-                      loading="lazy"
-                    />
+                  {page ? (
+                    <a href={page} tabindex="-1" aria-hidden="true">{img}</a>
+                  ) : (
+                    img
                   )}
                   <figcaption>
                     <strong>
-                      {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+                      {page ? (
+                        <a href={page}>{p.name}</a>
+                      ) : p.href ? (
+                        <a href={p.href}>{p.name}</a>
+                      ) : (
+                        p.name
+                      )}
                     </strong>
                     <span>{shot?.caption}</span>
                   </figcaption>
@@ -330,8 +342,13 @@ const quote = testimonials.find((t) => t.name === "Jessica Glago")!;
   }
   .phones {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+  @media (max-width: 1000px) {
+    .phones {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   @media (max-width: 760px) {
     .phones {

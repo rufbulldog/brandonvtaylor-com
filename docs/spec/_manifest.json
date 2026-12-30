@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-11-22T21:55:57.287Z",
+  "generated_at": "2026-12-30T06:48:00.535Z",
   "files": {
     "scripts/resume-pdf.mjs": {
       "content_sha256": "215b7ac9c4e6d28a3a3140fc923266e62cd194a548a2fe58f1c7a5ea139b9207",
@@ -24,11 +24,11 @@
       "last_audited": "2026-06-28T17:51:01.089Z"
     },
     "src/components/Projects.astro": {
-      "content_sha256": "ddcc110e014cd7565e43e00e4b564b2dc99cef80480c46cb0e10cf1018d4b25e",
+      "content_sha256": "b592e5f887af8d324665e1c86f8bddc16bbd26ba178a6c850a98828d48e62781",
       "spec_path": "docs/spec/src/components/Projects.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-06-28T17:51:01.097Z"
+      "last_audited": "2026-12-30T06:25:03.383Z"
     },
     "src/components/Testimonials.astro": {
       "content_sha256": "91d5de5b4bd7d05870c55e6dfd90edd6e6468baa397d666a0da772cf8a954b7d",
@@ -37,12 +37,19 @@
       "renderer_version": "1.0.0",
       "last_audited": "2026-06-28T17:51:01.104Z"
     },
+    "src/data/products.ts": {
+      "content_sha256": "694f03d9862072bb8c796135a3431aedea4af308169f0d953bdfde9717b5d91e",
+      "spec_path": "docs/spec/src/data/products.md",
+      "extractor_version": "1.1.0",
+      "renderer_version": "1.0.0",
+      "last_audited": "2026-12-30T06:48:00.372Z"
+    },
     "src/data/resume.ts": {
-      "content_sha256": "2a1ed352d9e528aa304b9ddeeb21a78948f2d1fdd8dce16a63ca247a285eec96",
+      "content_sha256": "a1913bd051ca0f19a95d32ab50b466e53553eaa292b0894f1c3c37cb1dd673a8",
       "spec_path": "docs/spec/src/data/resume.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-22T21:55:57.151Z"
+      "last_audited": "2026-12-30T06:25:03.425Z"
     },
     "src/data/views.ts": {
       "content_sha256": "12a3c173991db82ca6cc9a11335cf4d30119479cf824ba9b17c9a2205f3cb3de",
@@ -72,6 +79,13 @@
       "renderer_version": "1.0.0",
       "last_audited": "2026-11-20T06:41:23.969Z"
     },
+    "src/pages/apps/[slug].astro": {
+      "content_sha256": "68cc7051508edc3a6a99d8d9324134d7741535ff38a5dd6e6e94c9150e3023f9",
+      "spec_path": "docs/spec/src/pages/apps/[slug].md",
+      "extractor_version": "1.0.0",
+      "renderer_version": "1.0.0",
+      "last_audited": "2026-12-30T06:25:03.465Z"
+    },
     "src/pages/engineering.astro": {
       "content_sha256": "0d420591f3ee3e821e9356fe4c00305b6ba64fb6e603042cc8ecc7d53ec6c5af",
       "spec_path": "docs/spec/src/pages/engineering.md",
@@ -94,11 +108,11 @@
       "last_audited": "2026-11-20T06:41:23.990Z"
     },
     "src/pages/product.astro": {
-      "content_sha256": "0e48b78a5d0db2f7d5d3ba0650d31aa3e4436287d0460e5fa026b2ea7a77d355",
+      "content_sha256": "6aea0f90e9086f0e357374e092b8ddfc1169b42dd67480ca992d3d14e9e7880c",
       "spec_path": "docs/spec/src/pages/product.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-20T06:41:23.995Z"
+      "last_audited": "2026-12-30T06:25:03.527Z"
     },
     "src/pages/resume-pdf.astro": {
       "content_sha256": "2bad4f713511ae6a7a78c408a3b777cc57373cc26f1cc889cb3d97059977c5bc",
@@ -108,11 +122,11 @@
       "last_audited": "2026-11-22T21:32:29.714Z"
     },
     "src/pages/resume.astro": {
-      "content_sha256": "3324da9bcada1fa930716c396b859bf0ae5940013d7540688dc81992205707a4",
+      "content_sha256": "a194c4b3a1047ee048aa721c9b0526908552c6f4d46222449f316607bbeea451",
       "spec_path": "docs/spec/src/pages/resume.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-22T21:32:29.726Z"
+      "last_audited": "2026-12-30T06:25:03.550Z"
     },
     "src/pages/science.astro": {
       "content_sha256": "1b4ced4cd7e9cc5206a70bc237bbe5f311b967b2fb54cfba77a51764edfd81b3",
@@ -131,18 +145,18 @@
       "last_audited": "2026-11-22T21:32:29.747Z"
     },
     "src/components": {
-      "input_hashes_sha256": "bca7f79da0965af6b7c959c8446d877e9046c4438d0f31256b8c7bb150509b1a",
+      "input_hashes_sha256": "e91f23edf5ac2a23c4c01e595d04fc322122d9596f089e42fa69b6d718ddde98",
       "spec_path": "docs/spec/src/components/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-06-28T17:51:01.139Z"
+      "last_audited": "2026-12-30T06:25:03.573Z"
     },
     "src/data": {
-      "input_hashes_sha256": "b611595c0ebc697e293567fd01310127e9ab4d441bf25ec45a41a306f1adfd1b",
+      "input_hashes_sha256": "280ab11222aa341f3ea65314af23f9e58808364f80cc31042bdbaab5b2152f86",
       "spec_path": "docs/spec/src/data/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-22T21:55:57.283Z"
+      "last_audited": "2026-12-30T06:48:00.530Z"
     },
     "src/layouts": {
       "input_hashes_sha256": "4fd0594a1b6b73b3efe6c97e1371918de64b00f601d3a099a2f3fb2174beff7c",
@@ -152,20 +166,27 @@
       "last_audited": "2026-11-20T06:41:24.010Z"
     },
     "src/pages": {
-      "input_hashes_sha256": "b1f3de726bc47edcfccec4b4d6739fba00a8322355f927181efccd8af70b7289",
+      "input_hashes_sha256": "5177e7073ccc680ca5b166d260e2c23127fe572016d1f042ba56bc822bdbc827",
       "spec_path": "docs/spec/src/pages/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-22T21:32:29.748Z"
+      "last_audited": "2026-12-30T06:25:03.574Z"
+    },
+    "src/pages/apps": {
+      "input_hashes_sha256": "24bca449699f7f6673b30178d28e4b4186f596416ca400a186d66e3872467af9",
+      "spec_path": "docs/spec/src/pages/apps/_module.md",
+      "extractor_version": "1.0.0",
+      "renderer_version": "1.0.0",
+      "last_audited": "2026-12-30T06:25:03.574Z"
     }
   },
   "systems": {
     "architecture": {
-      "input_sha256": "cf298f355c74f9adffe68457db867c6cb92ec74d8648c9e3796dec9a8d7db8e0",
+      "input_sha256": "11a52a4b15802253f36872987b84d28b5e2e6cb64ccd61bfe8b932a1fe0777d0",
       "spec_path": "docs/spec/_systems/architecture.md",
       "extractor_version": "1.0.2",
       "renderer_version": "1.0.2",
-      "last_audited": "2026-11-22T21:32:29.751Z"
+      "last_audited": "2026-12-30T06:25:03.578Z"
     },
     "ci-cd": {
       "input_sha256": "4c287810b3d529ccaf7957071949c67946f29b07ea55a11db7ef4916cf318dba",

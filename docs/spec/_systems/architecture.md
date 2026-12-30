@@ -3,10 +3,10 @@ type: l3-system
 spec_version: 1
 name: architecture
 discovered_from: code-graph + repo config
-resource_count: 5
+resource_count: 6
 extractor_version: 1.0.2
 renderer_version: 1.0.2
-last_audited: 2026-11-22T21:32:29.748Z
+last_audited: 2026-12-30T06:25:03.574Z
 ---
 
 # Architecture overview — System Spec
@@ -15,7 +15,7 @@ Repo-level view of how the source folders depend on each other, aggregated from 
 
 ## Module dependency graph
 
-Folders that import across folder boundaries (4 of 5). Self-contained folders are listed below.
+Folders that import across folder boundaries (5 of 6). Self-contained folders are listed below.
 
 ```mermaid
 flowchart LR
@@ -23,11 +23,14 @@ flowchart LR
   n_src_data["src/data"]
   n_src_layouts["src/layouts"]
   n_src_pages["src/pages"]
+  n_src_pages_apps["src/pages/apps"]
   n_src_components --> n_src_data
   n_src_layouts --> n_src_data
   n_src_pages --> n_src_components
   n_src_pages --> n_src_data
   n_src_pages --> n_src_layouts
+  n_src_pages_apps --> n_src_data
+  n_src_pages_apps --> n_src_layouts
 ```
 
 ## Standalone modules (1)

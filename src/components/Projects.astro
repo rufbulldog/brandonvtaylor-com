@@ -50,8 +50,9 @@ import { projects } from "../data/resume";
 						<li>{t}</li>
 					))}
 				</ul>
-				{(p.href || p.diagram) && (
+				{(p.slug || p.href || p.diagram) && (
 					<div class="proj-links">
+						{p.slug && <a href={`/apps/${p.slug}`} aria-label={`More about ${p.name}`}>See the app →</a>}
 						{p.href && (
 							<a href={p.href} target="_blank" rel="noopener">
 								View code →

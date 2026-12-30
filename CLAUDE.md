@@ -17,10 +17,10 @@ npm run resume:pdf  # build, then print /resume-pdf → public/Brandon-Taylor-Re
 
 ## Repository Layout
 
-- `src/pages/` — routes: `index.astro` is the persona chooser; `product`, `engineering`, `science`, `management` are the persona views; `all.astro` is the classic everything-on-one-page site; `resume.astro`; `resume-pdf.astro` is the unlinked print layout the résumé PDF is generated from — edit `resume.ts`, then run `npm run resume:pdf`.
+- `src/pages/` — routes: `index.astro` is the persona chooser; `product`, `engineering`, `science`, `management` are the persona views; `all.astro` is the classic everything-on-one-page site; `apps/[slug].astro` is a product's detail page (pitch, features, screenshots); `resume.astro`; `resume-pdf.astro` is the unlinked print layout the résumé PDF is generated from — edit `resume.ts`, then run `npm run resume:pdf`.
 - `src/layouts/` — page shells: `Base.astro` (classic `/all` + `/resume`), `View.astro` (chooser + persona views: head, "Viewing as" switcher, footer; pages theme it via `--view-*` CSS vars).
 - `src/components/` — Astro components (`Experience.astro`, `Projects.astro`).
-- `src/data/` — content data: `resume.ts` (shared facts), `views.ts` (persona list + view-only copy like case studies and the memo).
+- `src/data/` — content data: `resume.ts` (shared facts), `views.ts` (persona list + view-only copy like case studies and the memo), `products.ts` (copy for the `/apps/<slug>` pages, matched by `slug` to `projects` in `resume.ts`; a new project with `offResume` stays off the résumé). Screenshots show each app's sample data, never real names or places; a test fails if a private name reaches `dist/`.
 - `public/` — static assets served as-is.
 - `astro.config.mjs` — Astro config. `amplify.yml` — Amplify build (`npm run build`, artifacts in `dist/`).
 

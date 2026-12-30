@@ -1,0 +1,329 @@
+---
+// Product detail page: pitch, main features with screenshots, the rest as a
+// list, and how it's built. Copy lives in src/data/products.ts.
+import View from "../../layouts/View.astro";
+import { products, type Product } from "../../data/products";
+import { profile, projects, type Project } from "../../data/resume";
+
+export function getStaticPaths() {
+  return products.map((product) => {
+    const project = projects.find((p) => p.slug === product.slug);
+    if (!project) throw new Error(`No project in resume.ts for ${product.slug}`);
+    return { params: { slug: product.slug }, props: { product, project } };
+  });
+}
+
+interface Props {
+  product: Product;
+  project: Project;
+}
+
+const { product, project } = Astro.props;
+const others = projects.filter((p) => p.slug && p.slug !== product.slug);
+---
+
+<View
+  title={`${project.name} — ${profile.name}`}
+  description={`${product.tagline} ${product.pitch[0]}`}
+  fonts="family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600"
+>
+  <main class="app">
+    <header class="wrap hero">
+      <div class="hero-text">
+        <p class="back"><a href="/product">← All products</a></p>
+        <h1>{project.name}</h1>
+        <p class="tagline">{product.tagline}</p>
+        {product.pitch.map((p) => <p class="pitch">{p}</p>)}
+        <dl class="facts">
+          {
+            product.facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <img
+        class="phone hero-phone"
+        src={product.hero.src}
+        alt={product.hero.alt}
+        width="600"
+        height="1304"
+      />
+    </header>
+
+    <section class="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What it does</h2>
+        <div class="feature-grid" style={`--cols: ${product.features.length}`}>
+          {
+            product.features.map((f) => (
+              <article>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+                <img
+                  class="phone"
+                  src={f.shot.src}
+                  alt={f.shot.alt}
+                  width="600"
+                  height="1304"
+                  loading="lazy"
+                />
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap details">
+      <div>
+        <h2>Also in the app</h2>
+        <ul class="more">
+          {product.more.map((m) => <li>{m}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>How it's built</h2>
+        {product.built.map((b) => <p>{b}</p>)}
+        <p class="tags">{project.tags.join(", ")}</p>
+        {
+          project.href && (
+            <p>
+              <a href={project.href} target="_blank" rel="noopener">
+                View the code on GitHub
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <nav class="wrap others" aria-label="Other products">
+      <h2>More weekend products</h2>
+      <ul>
+        {
+          others.map((o) => (
+            <li>
+              <a href={`/apps/${o.slug}`}>{o.name}</a>
+              <span>{products.find((p) => p.slug === o.slug)?.tagline}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <p class="wrap sample">
+      Screens show sample data. The people, bookings and trips in them are made
+      up.
+    </p>
+  </main>
+</View>
+
+<style is:global>
+  body[data-view="chooser"] {
+    --view-bg: #fbfaf7;
+    --view-fg: #1b1a17;
+    --view-muted: #6a675e;
+    --view-line: #e6e3da;
+    --view-accent: #b23a1e;
+    --view-ui-font: Inter, system-ui, sans-serif;
+    --view-brand-font: Fraunces, serif;
+  }
+</style>
+
+<style>
+  .app {
+    font-family: Inter, system-ui, sans-serif;
+    color: #1b1a17;
+    line-height: 1.6;
+  }
+  .app a {
+    color: #b23a1e;
+  }
+  h1,
+  h2 {
+    margin: 0;
+    font-family: Fraunces, serif;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    line-height: 1;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    line-height: 1.15;
+  }
+  .phone {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 11% / 5%;
+    border: 1px solid #d9d5ca;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    gap: 2.5rem 5rem;
+    align-items: center;
+    padding-block: 2.5rem 4.5rem;
+  }
+  .back {
+    margin: 0 0 2rem;
+    font-size: 15px;
+  }
+  .back a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    text-decoration: none;
+  }
+  .back a:hover {
+    text-decoration: underline;
+  }
+  .tagline {
+    margin: 1rem 0 1.75rem;
+    font-family: Fraunces, serif;
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    line-height: 1.3;
+    color: #b23a1e;
+  }
+  .pitch {
+    margin: 0 0 1rem;
+    max-width: 36rem;
+    font-size: 1.0625rem;
+    color: #45433c;
+  }
+  .facts {
+    margin: 2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    border-top: 1px solid #e6e3da;
+    padding-top: 1.25rem;
+    font-size: 15px;
+  }
+  .facts dt {
+    color: #6a675e;
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .features {
+    background: #f1eee6;
+    padding-block: 4rem;
+  }
+  .feature-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 3rem 1.75rem;
+  }
+  /* Heading, text and phone share rows, so the phones line up. */
+  .feature-grid article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+  }
+  .feature-grid h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .feature-grid p {
+    margin: 0 0 1.5rem;
+    font-size: 15px;
+    color: #45433c;
+  }
+  .details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 5rem;
+    padding-block: 4.5rem;
+  }
+  .details h2 {
+    margin-bottom: 1.25rem;
+  }
+  .details p {
+    margin: 0 0 1rem;
+    color: #45433c;
+  }
+  .details .tags {
+    font-size: 15px;
+    color: #6a675e;
+  }
+  .more {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .more li {
+    padding-block: 0.6rem;
+    border-top: 1px solid #e6e3da;
+  }
+  .others {
+    border-top: 1px solid #e6e3da;
+    padding-block: 3rem 1rem;
+  }
+  .others ul {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .others a {
+    display: block;
+    font-weight: 600;
+    padding-block: 0.4rem;
+  }
+  .others span {
+    font-size: 15px;
+    color: #6a675e;
+  }
+  .sample {
+    margin-block: 1rem 3rem;
+    font-size: 14px;
+    color: #6a675e;
+  }
+  @media (max-width: 900px) {
+    .feature-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 3.5rem;
+    }
+    .hero-phone {
+      max-width: 17rem;
+      margin-inline: auto;
+    }
+    .details {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 3.5rem;
+    }
+    .others ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .feature-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feature-grid .phone {
+      max-width: 17rem;
+      margin-inline: auto;
+    }
+  }
+</style>

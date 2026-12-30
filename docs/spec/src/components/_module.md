@@ -3,16 +3,16 @@ type: l2-module
 spec_version: 1
 path: src/components
 file_count: 4
-total_lines: 266
+total_lines: 267
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-06-28T17:51:01.139Z
+last_audited: 2026-12-30T06:25:03.573Z
 ---
 
 # src/components — Module Spec
 
 **Folder:** `src/components`
-**Files:** 4 · **Lines:** 266
+**Files:** 4 · **Lines:** 267
 
 ## File inventory
 
@@ -20,7 +20,7 @@ last_audited: 2026-06-28T17:51:01.139Z
 |---|---|---|
 | [`Experience.astro`](./Experience.md) | 116 |  |
 | [`Icon.astro`](./Icon.md) | 36 |  |
-| [`Projects.astro`](./Projects.md) | 89 |  |
+| [`Projects.astro`](./Projects.md) | 90 |  |
 | [`Testimonials.astro`](./Testimonials.md) | 25 |  |
 
 ## Public surface
@@ -28,13 +28,13 @@ last_audited: 2026-06-28T17:51:01.139Z
 Files in this folder imported from elsewhere:
 
 - `Experience.astro` — used by 1 file
-  - `src/pages/index.astro`
+  - `src/pages/all.astro`
 - `Icon.astro` — used by 1 file
-  - `src/pages/index.astro`
+  - `src/pages/all.astro`
 - `Projects.astro` — used by 1 file
-  - `src/pages/index.astro`
+  - `src/pages/all.astro`
 - `Testimonials.astro` — used by 1 file
-  - `src/pages/index.astro`
+  - `src/pages/all.astro`
 
 ## Cross-refs
 

@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/pages/resume.astro
-content_sha: 3324da9bcada1fa930716c396b859bf0ae5940013d7540688dc81992205707a4
+content_sha: a194c4b3a1047ee048aa721c9b0526908552c6f4d46222449f316607bbeea451
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-22T21:32:29.726Z
+last_audited: 2026-12-30T06:25:03.550Z
 ---
 
 # resume.astro

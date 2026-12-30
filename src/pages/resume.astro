@@ -68,7 +68,7 @@ const description = `Full résumé for ${profile.name}, ${profile.role} in ${pro
 
 			<h2>Selected Projects</h2>
 			{
-				projects.map((p) => (
+				projects.filter((p) => !p.offResume).map((p) => (
 					<div class="role">
 						<h3>{p.name}</h3>
 						<p class="meta">{p.period}</p>

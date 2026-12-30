@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/data/resume.ts
-content_sha: 2a1ed352d9e528aa304b9ddeeb21a78948f2d1fdd8dce16a63ca247a285eec96
+content_sha: a1913bd051ca0f19a95d32ab50b466e53553eaa292b0894f1c3c37cb1dd673a8
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-22T21:55:57.151Z
+last_audited: 2026-12-30T06:25:03.425Z
 ---
 
 # resume.ts
 
 **Path:** `src/data/resume.ts`
-**Lines:** 448
+**Lines:** 463
 **Language:** TypeScript
 
 ## Exports

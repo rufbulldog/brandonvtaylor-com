@@ -3,16 +3,16 @@ type: l2-module
 spec_version: 1
 path: src/pages
 file_count: 8
-total_lines: 2214
+total_lines: 2231
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-11-22T21:32:29.748Z
+last_audited: 2026-12-30T06:25:03.574Z
 ---
 
 # src/pages — Module Spec
 
 **Folder:** `src/pages`
-**Files:** 8 · **Lines:** 2214
+**Files:** 8 · **Lines:** 2231
 
 ## File inventory
 
@@ -22,7 +22,7 @@ last_audited: 2026-11-22T21:32:29.748Z
 | [`engineering.astro`](./engineering.md) | 412 |  |
 | [`index.astro`](./index.md) | 306 |  |
 | [`management.astro`](./management.md) | 301 |  |
-| [`product.astro`](./product.md) | 384 |  |
+| [`product.astro`](./product.md) | 401 |  |
 | [`resume-pdf.astro`](./resume-pdf.md) | 202 |  |
 | [`resume.astro`](./resume.md) | 82 |  |
 | [`science.astro`](./science.md) | 414 |  |

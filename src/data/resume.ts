@@ -26,10 +26,14 @@ export interface Role {
 
 export interface Project {
   name: string;
+  /** Has a detail page at /apps/<slug>, written in products.ts. */
+  slug?: string;
   period: string;
   blurb: string;
   /** One-line version for the résumé PDF; projects without it are left off. */
   resumeLine?: string;
+  /** Leave it off the résumé page too. */
+  offResume?: boolean;
   tags: string[];
   /** Public repo URL. Renders a "View code" link when set. */
   href?: string;
@@ -350,37 +354,26 @@ export const experience: Role[] = [
 export const projects: Project[] = [
   {
     name: "Ferry Tracker",
+    slug: "ferry-tracker",
     resumeLine:
       "real-time Washington State Ferries tracker on iOS, Android, and web with personalized “leave by” predictions; serverless AWS CDK backend.",
     period: "2025",
     blurb:
-      "Real-time tracker for Washington State Ferries on iOS, Android, and web. Live vessel positions, upcoming departures, and drive-up space availability, plus personalized “leave by” times from a trimmed-mean model over your own recorded crossings. Serverless AWS CDK backend on the WSDOT ferry APIs.",
+      "Real-time tracker for Washington State Ferries on iPhone. Live vessel positions, upcoming departures, and drive-up space availability, plus personalized “leave by” times from a trimmed-mean model over your own recorded crossings. Serverless AWS CDK backend on the WSDOT ferry APIs.",
     tags: ["React Native", "Expo", "TypeScript", "AWS CDK", "Lambda"],
     shot: "/shots/ferry.svg",
     screens: [
-      {
-        src: "/shots/ferry-home.webp",
-        caption: "Live departures, capacity & ‘leave by’ time",
-      },
-      {
-        src: "/shots/ferry-map.webp",
-        caption: "Live vessel positions on the route",
-      },
-      {
-        src: "/shots/ferry-trends.webp",
-        caption: "On-time reliability by sailing",
-      },
-      {
-        src: "/shots/ferry-timer.webp",
-        caption: "Personalized crossing times you record",
-      },
-      { src: "/shots/ferry-routes.webp", caption: "Multi-route support" },
+      { src: "/shots/ferry-next.webp", caption: "When to leave, and car spaces left" },
+      { src: "/shots/ferry-map.webp", caption: "Live boats on the route" },
+      { src: "/shots/ferry-trends.webp", caption: "On-time record by sailing" },
+      { src: "/shots/ferry-timer.webp", caption: "Your own trip times to the dock" },
     ],
     href: "https://github.com/rufbulldog/ferry-tracker",
     diagram: "https://github.com/rufbulldog/ferry-tracker#system-architecture",
   },
   {
     name: "Family Retreat Booking",
+    slug: "family-retreat-booking",
     resumeLine:
       "full-stack shared-cabin booking app with approval workflow, tasks, photos, and an AI chat assistant on the AWS stack.",
     period: "2023 — Present",
@@ -389,20 +382,42 @@ export const projects: Project[] = [
     tags: ["React Native", "AWS", "Cognito", "Bedrock", "Serverless"],
     shot: "/shots/family-retreat.svg",
     screens: [
-      { src: "/shots/retreat-old-welcome.webp", caption: "Welcome" },
-      {
-        src: "/shots/retreat-old-tides.webp",
-        caption: "Tide times & the next sailing window",
-      },
-      {
-        src: "/shots/retreat-old-weather.webp",
-        caption: "Local weather & hourly forecast",
-      },
-      { src: "/shots/retreat-old-assistant.webp", caption: "AI cabin assistant" },
-      {
-        src: "/shots/retreat-old-overview.webp",
-        caption: "Tasks, tides, weather & assistant at a glance",
-      },
+      { src: "/shots/retreat-home.webp", caption: "Check in, and answer a booking request" },
+      { src: "/shots/retreat-calendar.webp", caption: "Whose week it is, and who's staying" },
+      { src: "/shots/retreat-booking.webp", caption: "Pick days and see who approves" },
+      { src: "/shots/retreat-tides.webp", caption: "Tides, and when it's deep enough to sail" },
+      { src: "/shots/retreat-cabin.webp", caption: "WiFi, propane, tasks and checkout" },
+    ],
+  },
+  {
+    name: "Chef Buddy",
+    slug: "chef-buddy",
+    offResume: true,
+    period: "2026",
+    blurb:
+      "Plans, shops for and cooks one great Sunday dinner a week. It turns any recipe (a link, a photo, pasted text) into one clear card, fills the shopping list from it, then walks you through each step with timers. Works offline and syncs through a serverless AWS CDK backend, with Claude on Bedrock reading the recipes.",
+    tags: ["React Native", "Expo", "AWS CDK", "Bedrock", "TypeScript"],
+    screens: [
+      { src: "/shots/chef-sunday.webp", caption: "Sunday's meal at a glance" },
+      { src: "/shots/chef-recipes.webp", caption: "Recipes you haven't made lately" },
+      { src: "/shots/chef-shopping.webp", caption: "A shopping list by store section" },
+      { src: "/shots/chef-cook.webp", caption: "One step at a time, with timers" },
+    ],
+  },
+  {
+    name: "Cabin Weekend",
+    slug: "cabin-weekend",
+    offResume: true,
+    period: "2026",
+    blurb:
+      "A companion app for two friends' cabin weekends: the ferry and the route, meals, shopping, costs and a shared timeline of the trip. Scan a recipe card and it becomes timed steps. Runs on iPhone and Android with an AWS SAM backend.",
+    tags: ["React Native", "Expo", "AWS SAM", "Bedrock", "TypeScript"],
+    screens: [
+      { src: "/shots/weekend-plan.webp", caption: "What's ready and what isn't" },
+      { src: "/shots/weekend-today.webp", caption: "What's next, in order" },
+      { src: "/shots/weekend-cook.webp", caption: "A scanned recipe card, timed" },
+      { src: "/shots/weekend-timeline.webp", caption: "The trip, day by day" },
+      { src: "/shots/weekend-costs.webp", caption: "Who owes whom" },
     ],
   },
   {
