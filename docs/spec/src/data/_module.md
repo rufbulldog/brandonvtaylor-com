@@ -3,23 +3,23 @@ type: l2-module
 spec_version: 1
 path: src/data
 file_count: 3
-total_lines: 861
+total_lines: 862
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-30T07:05:53.469Z
+last_audited: 2026-12-30T07:24:18.526Z
 ---
 
 # src/data — Module Spec
 
 **Folder:** `src/data`
-**Files:** 3 · **Lines:** 861
+**Files:** 3 · **Lines:** 862
 
 ## File inventory
 
 | File | Lines | Purpose |
 |---|---|---|
 | [`products.ts`](./products.md) | 237 |  |
-| [`resume.ts`](./resume.md) | 463 |  |
+| [`resume.ts`](./resume.md) | 464 |  |
 | [`views.ts`](./views.md) | 161 |  |
 
 ## Public surface

@@ -110,6 +110,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/brandontaylor",
   github: "https://github.com/rufbulldog",
   photo: "/me-avatar.webp",
+  portrait: "/me-portrait.webp",
   resumePdf: "/Brandon-Taylor-Resume.pdf",
   email: "brtaylorapps@gmail.com",
   site: "brandonvtaylor.com",

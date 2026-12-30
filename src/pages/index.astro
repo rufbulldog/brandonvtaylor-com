@@ -18,8 +18,7 @@ const description =
   <main class="chooser wrap">
     <header class="top">
       <a class="me" href="/">
-        <img src={profile.photo} alt="" width="44" height="44" />
-        <span>{profile.name}</span>
+        {profile.name}
       </a>
       <nav aria-label="Links">
         <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
@@ -29,18 +28,27 @@ const description =
     </header>
 
     <section class="intro">
-      <p class="eyebrow">{profile.role} · {profile.location}</p>
-      <h1>
-        One career, four ways to read it. <em>Who's visiting?</em>
-      </h1>
-      <p class="lede">
-        25 years shipping products across Office, Bing, Skype, HoloLens, Alexa
-        and amazon.com. Pick the lens closest to your own work and the site
-        rearranges itself around what you care about.
-      </p>
-      <p class="continue" hidden>
-        Welcome back — <a href="/">continue as <span></span></a>
-      </p>
+      <img
+        class="portrait"
+        src={profile.portrait}
+        alt={profile.name}
+        width="1000"
+        height="1200"
+      />
+      <div class="intro-text">
+        <p class="eyebrow">{profile.role} · {profile.location}</p>
+        <h1>
+          One career, four ways to read it. <em>Who's visiting?</em>
+        </h1>
+        <p class="lede">
+          25 years shipping products across Office, Bing, Skype, HoloLens, Alexa
+          and amazon.com. Pick the lens closest to your own work and the site
+          rearranges itself around what you care about.
+        </p>
+        <p class="continue" hidden>
+          Welcome back — <a href="/">continue as <span></span></a>
+        </p>
+      </div>
     </section>
 
     <section class="cards" aria-label="Choose a view">
@@ -108,16 +116,9 @@ const description =
     flex-wrap: wrap;
   }
   .me {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     color: #111;
     text-decoration: none;
     font-weight: 600;
-  }
-  .me img {
-    border-radius: 50%;
-    object-fit: cover;
   }
   .top nav {
     display: flex;
@@ -128,10 +129,35 @@ const description =
     color: #111;
   }
   .intro {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .intro-text {
+    flex: 1;
     max-width: 52rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+  }
+  /* height: auto keeps the photo's own shape, so CSS never crops it. */
+  .portrait {
+    flex: none;
+    width: clamp(16rem, 30vw, 22rem);
+    height: auto;
+    border-radius: 20px;
+  }
+  @media (max-width: 760px) {
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.75rem;
+    }
+    .portrait {
+      width: min(100%, 17rem);
+    }
   }
   .eyebrow {
     margin: 0;
