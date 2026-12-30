@@ -40,7 +40,7 @@ export const products: Product[] = [
     facts: [
       { label: "For", value: "The person who cooks Sunday dinner" },
       { label: "Runs on", value: "iPhone and iPad" },
-      { label: "Status", value: "Done" },
+      { label: "Status", value: "On TestFlight" },
     ],
     hero: {
       src: "/shots/chef-sunday.webp",

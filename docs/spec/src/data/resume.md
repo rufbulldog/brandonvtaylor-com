@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/data/resume.ts
-content_sha: a1913bd051ca0f19a95d32ab50b466e53553eaa292b0894f1c3c37cb1dd673a8
+content_sha: ee8916d5d5c600a3f333c63e72b6e12e1fa3c84076b6d36dabdafe88aeb86714
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-30T06:25:03.425Z
+last_audited: 2026-12-30T07:05:53.330Z
 ---
 
 # resume.ts

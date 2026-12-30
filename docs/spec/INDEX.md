@@ -1,7 +1,7 @@
 ---
 type: index
 spec_version: 1
-generated_at: 2026-12-30T06:48:00.535Z
+generated_at: 2026-12-30T07:05:53.474Z
 ---
 
 # Spec catalog

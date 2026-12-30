@@ -356,7 +356,7 @@ export const projects: Project[] = [
     name: "Ferry Tracker",
     slug: "ferry-tracker",
     resumeLine:
-      "real-time Washington State Ferries tracker on iOS, Android, and web with personalized “leave by” predictions; serverless AWS CDK backend.",
+      "real-time Washington State Ferries tracker for iPhone with personalized “leave by” predictions; serverless AWS CDK backend.",
     period: "2025",
     blurb:
       "Real-time tracker for Washington State Ferries on iPhone. Live vessel positions, upcoming departures, and drive-up space availability, plus personalized “leave by” times from a trimmed-mean model over your own recorded crossings. Serverless AWS CDK backend on the WSDOT ferry APIs.",
