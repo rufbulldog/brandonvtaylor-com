@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/data/products.ts
-content_sha: ed7daef15b5b0ce3616085ea6f702391039e664515e6494010df0dbe7f77e60e
+content_sha: 6ad7f378c3b08dd03d9e76bf2e24d7fda682f43ec19a55657ee2eb5183f881ff
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-30T07:05:53.315Z
+last_audited: 2027-01-01T21:24:46.625Z
 ---
 
 # products.ts

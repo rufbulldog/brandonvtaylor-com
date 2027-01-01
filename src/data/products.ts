@@ -195,13 +195,13 @@ export const products: Product[] = [
     ],
     hero: {
       src: "/shots/weekend-plan.webp",
-      alt: "The plan, with tiles showing what's ready and what still needs doing",
+      alt: "The plan: what still needs doing first, then what's ready",
     },
     features: [
       {
         title: "Today, in order",
-        body: "One card for each thing coming up: who's on the way, what's for dinner, what to talk about. Drag them into the order you like.",
-        shot: { src: "/shots/weekend-today.webp", alt: "Today's cards: a friend on the way, dinner, and things to talk about" },
+        body: "Everything coming up on one page: the next meal, the best hours to paddle or walk, what to talk about. Drag things into the order you like.",
+        shot: { src: "/shots/weekend-today.webp", alt: "Today at the cabin: the next meal and the best times to kayak or walk" },
       },
       {
         title: "Scan the recipe card, then cook",
@@ -211,7 +211,7 @@ export const products: Product[] = [
       {
         title: "A timeline of the trip",
         body: "Arrivals, paddles, photos, notes and the shuffleboard score, kept by day. Workouts come in from an Apple Watch or Fitbit.",
-        shot: { src: "/shots/weekend-timeline.webp", alt: "A past trip's timeline with games and notes" },
+        shot: { src: "/shots/weekend-timeline.webp", alt: "A trip's timeline with a walk, a game, a meal and notes" },
       },
       {
         title: "Who owes whom",

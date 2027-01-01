@@ -6,7 +6,7 @@ file_count: 3
 total_lines: 862
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-30T07:24:18.526Z
+last_audited: 2027-01-01T21:24:46.782Z
 ---
 
 # src/data — Module Spec

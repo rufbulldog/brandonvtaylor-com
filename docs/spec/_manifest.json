@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-30T07:24:18.531Z",
+  "generated_at": "2027-01-01T21:24:46.786Z",
   "files": {
     "scripts/resume-pdf.mjs": {
       "content_sha256": "215b7ac9c4e6d28a3a3140fc923266e62cd194a548a2fe58f1c7a5ea139b9207",
@@ -38,11 +38,11 @@
       "last_audited": "2026-06-28T17:51:01.104Z"
     },
     "src/data/products.ts": {
-      "content_sha256": "ed7daef15b5b0ce3616085ea6f702391039e664515e6494010df0dbe7f77e60e",
+      "content_sha256": "6ad7f378c3b08dd03d9e76bf2e24d7fda682f43ec19a55657ee2eb5183f881ff",
       "spec_path": "docs/spec/src/data/products.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-30T07:05:53.315Z"
+      "last_audited": "2027-01-01T21:24:46.625Z"
     },
     "src/data/resume.ts": {
       "content_sha256": "9adc1869e50e50a4cff98718e5a03195ea9acf08c7ec749bb091539714fc3d51",
@@ -152,11 +152,11 @@
       "last_audited": "2026-12-30T06:25:03.573Z"
     },
     "src/data": {
-      "input_hashes_sha256": "9b912573cb775768efad27baddbc12b54937778279cf2ec833a2249feb91ba6f",
+      "input_hashes_sha256": "49497e24cb4b5f32b861d1f48c152e949d7329d44fdae952a7bd5e2db887acc2",
       "spec_path": "docs/spec/src/data/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-30T07:24:18.526Z"
+      "last_audited": "2027-01-01T21:24:46.782Z"
     },
     "src/layouts": {
       "input_hashes_sha256": "4fd0594a1b6b73b3efe6c97e1371918de64b00f601d3a099a2f3fb2174beff7c",
